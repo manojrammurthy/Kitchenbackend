@@ -1,0 +1,1498 @@
+type: collection.insomnia.rest/5.0
+name: Kitchen Management API
+meta:
+  id: wrk_af3f776381cc4689aa7eb7cb82a45c1b
+  created: 1749206282373
+  modified: 1749459126082
+collection:
+  - name: "Inventory Management "
+    meta:
+      id: fld_5ac44cb7002345e1b1b6bc96574697d4
+      created: 1749462812930
+      modified: 1749466972415
+      sortKey: -1749462812930
+    children:
+      - url: "{{ _.base_url }}/"
+        name: Template - Authenticated Request
+        meta:
+          id: req_009bc336cd2748069768378dfea27910
+          created: 1749464905871
+          modified: 1749465114088
+          isPrivate: false
+          sortKey: -1749464905871
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/inventory/"
+        name: Get All Inventory Items
+        meta:
+          id: req_36f73c5fcda14b4aa8c995679d77e0a0
+          created: 1749465171018
+          modified: 1749465270173
+          isPrivate: false
+          sortKey: -1749463533548
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/inventory/low_stock/"
+        name: Get Low Stock Items
+        meta:
+          id: req_ebdd6a1193b14b1cb817fbd10f2e1b45
+          created: 1749465514876
+          modified: 1749465525036
+          isPrivate: false
+          sortKey: -1749464219709.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/inventory/expiring_soon/"
+        name: Get Expiring Items
+        meta:
+          id: req_c5b909d35adc4cb8b7158478ac9bfe36
+          created: 1749465549237
+          modified: 1749465558418
+          isPrivate: false
+          sortKey: -1749464562790.25
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/inventory/"
+        name: Create Inventory Item
+        meta:
+          id: req_a80f285b93db4f52a11b89f06e659c43
+          created: 1749465583283
+          modified: 1749465700297
+          isPrivate: false
+          sortKey: -1749464734330.625
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "name": "Wheat Flour",
+              "category": "Grains",
+              "quantity": 25,
+              "unit": "kg",
+              "purchase_date": "2025-06-06",
+              "price_before_tax": 35.00,
+              "tax_percentage": 18.0,
+              "tax_amount": 6.30,
+              "purchase_price": 41.30,
+              "current_stock": 25,
+              "minimum_stock": 5,
+              "expiry_date": "2025-12-06",
+              "notes": "High quality wheat flour"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/inventory/1/"
+        name: Get Single Inventory Item
+        meta:
+          id: req_3d298954cb1541df944c14bb9d6240ba
+          created: 1749465748283
+          modified: 1749465756560
+          isPrivate: false
+          sortKey: -1749464820100.8125
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/inventory/1/"
+        name: Update Inventory Item
+        meta:
+          id: req_fd9fa77cbfb74504b346455768a392db
+          created: 1749465777130
+          modified: 1749466028409
+          isPrivate: false
+          sortKey: -1749464862985.9062
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "name": "Rice",
+              "category": "Grains",
+              "quantity": 50,
+              "unit": "kg",
+              "purchase_date": "2025-06-06",
+              "price_before_tax": 40.00,
+              "tax_percentage": 18.0,
+              "tax_amount": 7.20,
+              "purchase_price": 47.20,
+              "current_stock": 45,
+              "minimum_stock": 10,
+              "expiry_date": "2025-12-06",
+              "notes": "Updated inventory item",
+              "is_active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/inventory/1/update_stock/"
+        name: Update Stock Quantity
+        meta:
+          id: req_ccedba39f537449eb0507c6ab17d1f03
+          created: 1749466066205
+          modified: 1749466096293
+          isPrivate: false
+          sortKey: -1749464884428.4531
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "current_stock": 45
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/inventory/2/"
+        name: Delete Inventory Item
+        meta:
+          id: req_6b2260d8ea674ae6b8dfc0afacceb02f
+          created: 1749466119662
+          modified: 1749466237208
+          isPrivate: false
+          sortKey: -1749464895149.7266
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Food Items
+    meta:
+      id: fld_69c45b7a40b64c08b9e96650c25ed3a8
+      created: 1749466391593
+      modified: 1749466391593
+      sortKey: -1749466391593
+    children:
+      - url: "{{ _.base_url }}/"
+        name: Template - Authenticated Request
+        meta:
+          id: req_020f7caab33c47c2ad11d642ef8ffccf
+          created: 1749466427507
+          modified: 1749466471096
+          isPrivate: false
+          sortKey: -1749466427507
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food-items/"
+        name: Create Food Item
+        meta:
+          id: req_d27c887bcd354662b01238d3e63ab8c1
+          created: 1749466508258
+          modified: 1749466524045
+          isPrivate: false
+          sortKey: -1749465666689
+        method: GET
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "name": "Biryani",
+              "description": "Aromatic rice dish with spices",
+              "category": "Main Course",
+              "serving_size": 300,
+              "serving_unit": "grams",
+              "preparation_time": 60,
+              "cost": 45.00,
+              "meal_types": ["lunch", "dinner"]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food-items/1/"
+        name: Update Food Item
+        meta:
+          id: req_f42118f79d8d40e9ab954c189a1c7c29
+          created: 1749466558613
+          modified: 1749466571412
+          isPrivate: false
+          sortKey: -1749465286280
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "name": "Biryani",
+              "description": "Aromatic rice dish with spices",
+              "category": "Main Course",
+              "serving_size": 300,
+              "serving_unit": "grams",
+              "preparation_time": 60,
+              "cost": 45.00,
+              "meal_types": ["lunch", "dinner"]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food-items/1/"
+        name: Delete Food Item
+        meta:
+          id: req_955cce0db6f646e5ac607cfacdfb19e7
+          created: 1749466601093
+          modified: 1749466629377
+          isPrivate: false
+          sortKey: -1749465096075.5
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food-items/"
+        name: Get all food items
+        meta:
+          id: req_344ea04398104278984b4d4058ac202a
+          created: 1749466692413
+          modified: 1749466784833
+          isPrivate: false
+          sortKey: -1749466692413
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food-items/by_category/?category=Main Course"
+        name: Get food items by category
+        meta:
+          id: req_de0de57de31a43eea4fc770800edfec5
+          created: 1749466810338
+          modified: 1749466827336
+          isPrivate: false
+          sortKey: -1749466559960
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food-items/categories/"
+        name: Get All Food Categories
+        meta:
+          id: req_1db3af43d49a47fe97ef41abd1476656
+          created: 1749466848970
+          modified: 1749466864948
+          isPrivate: false
+          sortKey: -1749466626186.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food-items/2/"
+        name: Get Single Food Item
+        meta:
+          id: req_fb0e3454189e487c963bc8ad1bb2efcd
+          created: 1749466898460
+          modified: 1749466919158
+          isPrivate: false
+          sortKey: -1749466659299.75
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Ingredients Receipe Endpoint "
+    meta:
+      id: fld_4443c1c345fd4f7bb123c036bc89a0a5
+      created: 1749466956124
+      modified: 1749466956124
+      sortKey: -1749466956124
+    children:
+      - url: "{{ _.base_url }}/"
+        name: Template Authenticated request
+        meta:
+          id: req_0139103ccc6440938486c859f32bc676
+          created: 1749466994964
+          modified: 1749467156833
+          isPrivate: false
+          sortKey: -1749466994964
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/ingredients/"
+        name: create Ingredient
+        meta:
+          id: req_1f9e8217ce304839b7f434d540b35349
+          created: 1749467180687
+          modified: 1749467225120
+          isPrivate: false
+          sortKey: -1749466843688.5
+        method: GET
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "food_item": 1,
+              "inventory_item": 1,
+              "quantity": 0.1,
+              "unit": "kg"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/ingredients/3/"
+        name: Update Ingredient
+        meta:
+          id: req_79728ac1e2494d78a7d60e2b784123cc
+          created: 1749467283559
+          modified: 1749467353454
+          isPrivate: false
+          sortKey: -1749466768050.75
+        method: PUT
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/ingredients/3/"
+        name: Delete Ingredient
+        meta:
+          id: req_d8b1e857b69341e2a632c985151cf359
+          created: 1749467391063
+          modified: 1749467393918
+          isPrivate: false
+          sortKey: -1749466730231.875
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/ingredients/"
+        name: "Get All Ingredients "
+        meta:
+          id: req_b145efcdc55a4d689a41cb160ff16aef
+          created: 1749467434565
+          modified: 1749467482411
+          isPrivate: false
+          sortKey: -1749467434565
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/ingredients/?food_item_id=1"
+        name: Get Ingredients for Specific Food Item
+        meta:
+          id: req_2c215415b3cc461187551d4fc341ff6d
+          created: 1749467506541
+          modified: 1749467518235
+          isPrivate: false
+          sortKey: -1749467214764.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Meal subscription
+    meta:
+      id: fld_d678d58b40b54b58a9648cc642989fb0
+      created: 1749467549732
+      modified: 1749467549732
+      sortKey: -1749467549732
+    children:
+      - url: "{{ _.base_url }}/subscriptions/"
+        name: Get All subscriptions
+        meta:
+          id: req_34cfe80b447b48b8a80b21f4b27d1a17
+          created: 1749467564764
+          modified: 1749467624434
+          isPrivate: false
+          sortKey: -1749467564764
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/subscriptions/active/"
+        name: Get Active Subscriptions
+        meta:
+          id: req_e7407837261b42cf8ccce7609578cad1
+          created: 1749467594020
+          modified: 1749467605171
+          isPrivate: false
+          sortKey: -1749467499664.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/subscriptions/?employee_id=2"
+        name: Get Employee Subscriptions
+        meta:
+          id: req_b16eed6214c04c0cb42f7436a2b3816e
+          created: 1749467640397
+          modified: 1749467667458
+          isPrivate: false
+          sortKey: -1749467640397
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/subscriptions/1/"
+        name: Get single subscription
+        meta:
+          id: req_0fe98f72aa0f4999a9dffe97eda0d573
+          created: 1749467707162
+          modified: 1749467759052
+          isPrivate: false
+          sortKey: -1749467707162
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/subscriptions/"
+        name: Create subscription
+        meta:
+          id: req_db4bb0399ab44b0d931ec84c08de1ebb
+          created: 1749467780327
+          modified: 1749468103488
+          isPrivate: false
+          sortKey: -1749467780327
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "employee": 2,
+              "subscribed_by": 1,
+              "meal_types": ["breakfast", "lunch"],
+              "start_date": "2025-06-06",
+              "end_date": "2025-07-06",
+              "is_active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/subscriptions/2/"
+        name: Update subscription
+        meta:
+          id: req_ceb364b6e132486fa8e6b4661cfbfdab
+          created: 1749468118229
+          modified: 1749468177307
+          isPrivate: false
+          sortKey: -1749467743744.5
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "employee": 2,
+              "subscribed_by": 1,
+              "meal_types": ["breakfast", "lunch"],
+              "start_date": "2025-06-06",
+              "end_date": "2025-07-06",
+              "is_active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/subscriptions/2/toggle_status/"
+        name: toggle subscription status
+        meta:
+          id: req_aaa6a2e6202a4a8bb75da83b58753d30
+          created: 1749468208761
+          modified: 1749468232623
+          isPrivate: false
+          sortKey: -1749467762035.75
+        method: POST
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/subscriptions/2/"
+        name: Delete subscription
+        meta:
+          id: req_5022a722d18940c9bd7c5e09c99e82ab
+          created: 1749468255496
+          modified: 1749468284353
+          isPrivate: false
+          sortKey: -1749467771181.375
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Meal Consumption "
+    meta:
+      id: fld_ea933935a3b34860a4a6ae59aab23353
+      created: 1749468311511
+      modified: 1749468311511
+      sortKey: -1749468311511
+    children:
+      - url: "{{ _.base_url }}"
+        name: Template Authorization request
+        meta:
+          id: req_44f92ff2cd704a708107ca3a879c5617
+          created: 1749468315310
+          modified: 1749468359235
+          isPrivate: false
+          sortKey: -1749468315310
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consumption/"
+        name: Get All Consumption Records
+        meta:
+          id: req_560515ce9e4f45b4a41fbfdaf3b6e8fd
+          created: 1749469726508
+          modified: 1749469796141
+          isPrivate: false
+          sortKey: -1749469726508
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consumption/today/"
+        name: Get Today's Consumption
+        meta:
+          id: req_951a3f00e99c4e19a5fbf72e359425e1
+          created: 1749470068808
+          modified: 1749470083474
+          isPrivate: false
+          sortKey: -1749469020909
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consumption/?employee_id=1"
+        name: Get Employee Consumption
+        meta:
+          id: req_185d704e5cd1429f9bae41545852299b
+          created: 1749470107338
+          modified: 1749470117974
+          isPrivate: false
+          sortKey: -1749469373708.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consumption/?date_from=2025-06-01&date_to=2025-06-06"
+        name: Get Consumption by Date Range
+        meta:
+          id: req_7062b74b20874c2597ac4f3dbd4e8410
+          created: 1749470135768
+          modified: 1749470148316
+          isPrivate: false
+          sortKey: -1749469550108.25
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url
+          }}/consumption/report/?date_from=2025-06-01&date_to=2025-06-06"
+        name: Get Consumption Report
+        meta:
+          id: req_3adf7dbb1ff7467fb5a92c99046b67e6
+          created: 1749470167328
+          modified: 1749470181752
+          isPrivate: false
+          sortKey: -1749469638308.125
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consumption/4/"
+        name: Get Single Consumption Record
+        meta:
+          id: req_e065bcde00054f96b76e3daadd71133a
+          created: 1749470210095
+          modified: 1749470233258
+          isPrivate: false
+          sortKey: -1749469682408.0625
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consumption/1/"
+        name: Update Consumption Record
+        meta:
+          id: req_cbe85fd8cfac49959db449a3f2540203
+          created: 1749470255990
+          modified: 1749470296871
+          isPrivate: false
+          sortKey: -1749468047818.5
+        method: PUT
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consumption/1/"
+        name: " Delete Consumption Record"
+        meta:
+          id: req_7a8d87b4ab094f04aa3a654a5644e80f
+          created: 1749470283982
+          modified: 1749470290675
+          isPrivate: false
+          sortKey: -1749467914072.75
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consumption/"
+        name: Record Meal Consumption
+        meta:
+          id: req_e58c7ff10eb34bdfb08990dfb45a7e51
+          created: 1749470315894
+          modified: 1749470410460
+          isPrivate: false
+          sortKey: -1749467980945.625
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "employee": 2,
+              "date": "2025-06-06T12:30:00Z",
+              "meal": "lunch",
+              "rate": 25.00,
+              "notes": "Dal Rice"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: "{{ _.auth_token }}"
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Employee Management
+    meta:
+      id: fld_42c9b483069e475e9548474332c81afe
+      created: 1749470432968
+      modified: 1749470432968
+      sortKey: -1749470432968
+    children:
+      - url: http://127.0.0.1:8000/api/employees/active/
+        name: Get Active Employees Only
+        meta:
+          id: req_82ad4b71635247428d071f5d44c54c5f
+          created: 1749206320740
+          modified: 1749470503017
+          isPrivate: false
+          sortKey: -1749470476031
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/login/"
+        name: Admin Login
+        meta:
+          id: req_b105a27ffb3d4c40abddc49685e1be8c
+          created: 1749206338427
+          modified: 1749470500503
+          isPrivate: false
+          sortKey: -1749470476081
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "username": "{{ _.admin_username }}",
+              "password": "{{ _.admin_password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        scripts:
+          afterResponse: |
+            const response = insomnia.response.json();
+            if (response && response.token) {
+              insomnia.environment.set('auth_token', `Token ${response.token}`);
+            }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://127.0.0.1:8000/api/dashboard/summary/
+        name: Dasboard summary
+        meta:
+          id: req_91f4133112a244caa0c18e1c0da38627
+          created: 1749206633427
+          modified: 1749470498294
+          isPrivate: false
+          sortKey: -1749470475981
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://127.0.0.1:8000/api/auth/employee-signin/
+        name: Employee signin
+        meta:
+          id: req_9f984e49be2c4f39890993217a676e81
+          created: 1749207866786
+          modified: 1749470495776
+          isPrivate: false
+          sortKey: -1749470475881
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "employee_id": "EMP001"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://127.0.0.1:8000/api/employees/
+        name: Get All Employees
+        meta:
+          id: req_b6bd99c7302e43a69165198dcfe1fd87
+          created: 1749207924286
+          modified: 1749470492730
+          isPrivate: false
+          sortKey: -1749470475781
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://127.0.0.1:8000/api/employees/recent_signins/
+        name: Recent signin
+        meta:
+          id: req_dd78296634d64fc8b33e12192c15f964
+          created: 1749451952835
+          modified: 1749470490246
+          isPrivate: false
+          sortKey: -1749470475681
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://127.0.0.1:8000/api/employees/
+        name: Create New Employee
+        meta:
+          id: req_0fdea435956d495aa9ddbc1ac97e42a6
+          created: 1749452020274
+          modified: 1749470486657
+          isPrivate: false
+          sortKey: -1749470475581
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "user": {
+                "username": "newemployeenext",
+                "email": "new@kitchen.com",
+                "first_name": "New",
+                "last_name": "Employee",
+                "password": "password123"
+              },
+              "employee_id": "EMP007",
+              "department": "IT",
+              "role": "Developer",
+              "joining_date": "2025-06-01",
+              "phone": "+91-9876543210"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://127.0.0.1:8000/api/employees/1/
+        name: Get Single Employee
+        meta:
+          id: req_d6278c4ba75e4b8f8d63606c1bc1b289
+          created: 1749452173162
+          modified: 1749470483721
+          isPrivate: false
+          sortKey: -1749470475481
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://127.0.0.1:8000/api/employees/2/toggle_status/
+        name: Toggle Employee Status
+        meta:
+          id: req_4af45b4472804f7da47c07acc7219d83
+          created: 1749452497310
+          modified: 1749470479972
+          isPrivate: false
+          sortKey: -1749470475381
+        method: POST
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/employees/1/"
+        name: Delete Employee
+        meta:
+          id: req_0a40c3f61c3b44cb826ab184cb1de60e
+          created: 1749452693139
+          modified: 1749470475441
+          isPrivate: false
+          sortKey: -1749470475281
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        authentication:
+          type: apikey
+          disabled: false
+          key: Authorization
+          value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+          addTo: header
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - url: http://127.0.0.1:8000/api/employees/2/
+    name: New Request
+    meta:
+      id: req_2245cdc711f942beaead948e4bcfe441
+      created: 1749452248709
+      modified: 1749470568018
+      isPrivate: false
+      sortKey: -1749452248709
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "user": {
+            "username": "newemployee",
+            "email": "new@kitchen.com1",
+            "first_name": "New1",
+            "last_name": "Employee",
+            "password": "password123"
+          },
+          "employee_id": "EMP006",
+          "department": "IT",
+          "role": "Developer1",
+          "joining_date": "2025-06-01",
+          "phone": "+91-9876543210"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.0
+    authentication:
+      type: apikey
+      disabled: false
+      key: Authorization
+      value: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7
+      addTo: header
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_d206815246229e2199d68d5bd364b0023cda8f53
+    created: 1749206282377
+    modified: 1749467143207
+environments:
+  name: Base Environment
+  meta:
+    id: env_d206815246229e2199d68d5bd364b0023cda8f53
+    created: 1749206282376
+    modified: 1749467143208
+    isPrivate: false
+  data:
+    auth_token: Token 24b884f05d52cfa8e994e411a05ad19e66c3b5d7

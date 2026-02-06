@@ -1,0 +1,1 @@
+web: gunicorn kitchen_backend.wsgi --log-file -

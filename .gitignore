@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+env/
+db.sqlite3
+*.pyc
+__pycache__/
+db.sqlite3
+**/__pycache__/
+**/migrations/
+**/migrations/__pycache__
+django.log
+config.py
+.env
+logs/
